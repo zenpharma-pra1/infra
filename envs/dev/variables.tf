@@ -15,3 +15,19 @@ variable "github_org" {
   type        = string
   default     = "zenpharma"
 }
+
+variable "ecr_repositories" {
+  description = "List of GitHub repositories to create"
+  type        = list(string)
+  default     =  [
+    "api-gateway",
+    "auth-service",
+    "drug-catalog-service",
+    "inventory-service",
+    "manufacturing-service",
+    "notification-service",
+    "pharma-ui",
+    "supplier-service",
+    "qc-service",
+  ]
+}
