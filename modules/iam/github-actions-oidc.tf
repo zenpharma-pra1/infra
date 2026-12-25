@@ -80,6 +80,7 @@ resource "aws_iam_policy" "github_actions_ci_policy" {
         Action = ["ecr:GetAuthorizationToken"]
         Resource = "*"
       },
+      #
       {
         Sid    = "ECRPush"
         Effect = "Allow"
