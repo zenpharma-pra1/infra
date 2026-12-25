@@ -12,10 +12,7 @@ on:
       - 'modules/**'
   pull_request:
     branches: [main]
-    types:
-      - opened
-      - synchronize
-      - reopened
+
     paths:
       - 'envs/dev/**'
       - 'modules/**'
