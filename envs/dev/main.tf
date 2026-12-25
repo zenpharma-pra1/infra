@@ -11,7 +11,7 @@ data "aws_caller_identity" "current" {}
 
 module "vpc" {
   source = "../../modules/vpc"
-#
+  #
   project               = local.project
   env                   = local.env
   region                = local.region
@@ -50,20 +50,21 @@ module "rds" {
 module "ecr" {
   source = "../../modules/ecr"
 
-  project = local.project
-  env     = local.env
+  project      = local.project
+  env          = local.env
   repositories = var.ecr_repositories
 }
 
 module "iam" {
   source = "../../modules/iam"
 
-  project           = local.project
-  env               = local.env
-  oidc_provider_arn = module.eks.oidc_provider_arn
-  oidc_provider_url = module.eks.cluster_oidc_issuer_url
-  aws_account_id    = data.aws_caller_identity.current.account_id
-  github_org        = var.github_org
+  project                          = local.project
+  env                              = local.env
+  oidc_provider_arn                = module.eks.oidc_provider_arn
+  oidc_provider_url                = module.eks.cluster_oidc_issuer_url
+  aws_account_id                   = data.aws_caller_identity.current.account_id
+  github_org                       = var.github_org
+  github_actions_oidc_provider_arn = var.github_actions_oidc_provider_arn
 }
 
 module "secrets_manager" {

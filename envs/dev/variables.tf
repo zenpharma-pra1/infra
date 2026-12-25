@@ -16,10 +16,20 @@ variable "github_org" {
   default     = "zenpharma"
 }
 
+variable "github_actions_oidc_provider_arn" {
+  description = "ARN of the existing GitHub Actions IAM OIDC provider"
+  type        = string
+
+  validation {
+    condition     = length(trimspace(var.github_actions_oidc_provider_arn)) > 0
+    error_message = "Set github_actions_oidc_provider_arn to the ARN of the existing GitHub Actions OIDC provider."
+  }
+}
+
 variable "ecr_repositories" {
   description = "List of GitHub repositories to create"
   type        = list(string)
-  default     =  [
+  default = [
     "api-gateway",
     "auth-service",
     "drug-catalog-service",

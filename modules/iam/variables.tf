@@ -27,3 +27,13 @@ variable "github_org" {
   description = "GitHub organization or username that owns frontend and backend"
   type        = string
 }
+
+variable "github_actions_oidc_provider_arn" {
+  description = "ARN of the existing GitHub Actions IAM OIDC provider"
+  type        = string
+
+  validation {
+    condition     = length(trimspace(var.github_actions_oidc_provider_arn)) > 0
+    error_message = "github_actions_oidc_provider_arn must be the ARN of the existing GitHub Actions OIDC provider."
+  }
+}
