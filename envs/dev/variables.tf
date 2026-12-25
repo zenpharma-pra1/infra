@@ -19,6 +19,7 @@ variable "github_org" {
 variable "github_actions_oidc_provider_arn" {
   description = "ARN of the existing GitHub Actions IAM OIDC provider"
   type        = string
+  default     = "arn:aws:iam::902651842240:oidc-provider/token.actions.githubusercontent.com"
 
   validation {
     condition     = length(trimspace(var.github_actions_oidc_provider_arn)) > 0
