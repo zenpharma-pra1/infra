@@ -23,7 +23,7 @@ module "eks" {
     coredns                = { most_recent = true }
     eks-pod-identity-agent = { most_recent = true }
   }
-
+#
   eks_managed_node_groups = {
     main = {
       instance_types = var.instance_types
